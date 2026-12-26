@@ -1,1 +1,1 @@
-"""Mortgage QC agents: a personal learning prototype on dummy data."""
+"""Mortgage QC agents on dummy data."""

@@ -1,7 +1,7 @@
 [project]
 name = "mortgage-qc-agents"
 version = "0.1.0"
-description = "Personal learning prototype: agentic mortgage QC on a fictional bank's dummy data"
+description = "Agentic mortgage QC on a fictional bank's dummy data"
 requires-python = ">=3.11"
 dependencies = [
   "pyyaml>=6",

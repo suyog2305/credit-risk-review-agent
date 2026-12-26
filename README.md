@@ -1,6 +1,6 @@
 # CreditLens
 
-A personal, open learning project: agentic AI for credit quality control and credit risk
+Agentic AI for credit quality control and credit risk
 review, built on a fictional bank with synthetic data only. No real borrower, bank or
 employer data is used anywhere in this repository.
 

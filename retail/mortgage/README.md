@@ -1,4 +1,4 @@
-# Mortgage QC agents (personal learning prototype)
+# Mortgage QC agents
 
 A small, bank-shaped prototype of AI-assisted mortgage quality control, built on a
 fictional bank (Harrow Creek Bank) with dummy loans and dummy documents only.
