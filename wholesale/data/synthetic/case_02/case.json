@@ -1,0 +1,139 @@
+{
+  "case_id": "case_02",
+  "borrower": "Harbor Point Retail LP",
+  "selectors": {
+    "property_type": "retail_anchored",
+    "recourse": "non_recourse",
+    "collateral_type": "improved_property"
+  },
+  "stage": {
+    "stage": "stabilized"
+  },
+  "reviewer_grade": "6-Special Mention",
+  "documents": {
+    "Loan Presentation": {
+      "file": "loan_presentation.pdf",
+      "status": "provided"
+    },
+    "Promissory Note": {
+      "file": "promissory_note.pdf",
+      "status": "provided"
+    },
+    "Operating Statement (T-12)": {
+      "file": "operating_statement_t12.pdf",
+      "status": "provided"
+    },
+    "Rent Roll (summary)": {
+      "file": "rent_roll_summary.pdf",
+      "status": "provided"
+    },
+    "Appraisal Excerpt": {
+      "file": "appraisal_excerpt.pdf",
+      "status": "provided"
+    },
+    "LTV Calc Form": {
+      "file": "ltv_calc_form.pdf",
+      "status": "provided"
+    },
+    "Guarantor Statement": {
+      "file": "guarantor_statement.pdf",
+      "status": "provided"
+    },
+    "Title Summary": {
+      "file": "title_summary.pdf",
+      "status": "provided"
+    }
+  },
+  "facts": {
+    "commitment": {
+      "value": 30000,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Commitment: 30,000"
+    },
+    "outstanding": {
+      "value": 30000,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Outstanding: 30,000"
+    },
+    "bank_grade": {
+      "value": "4-Acceptable",
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Bank grade: 4-Acceptable"
+    },
+    "recovery_improbable": {
+      "value": false,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Recovery in full improbable: No"
+    },
+    "support_demonstrated": {
+      "value": true,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Support demonstrated: Yes"
+    },
+    "monthly_pi": {
+      "value": 208.3333,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Monthly principal and interest: 208.3333"
+    },
+    "term_yrs": {
+      "value": 7,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Term (years): 7"
+    },
+    "amort_yrs": {
+      "value": 30,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Amortization (years): 30"
+    },
+    "gross_revenue": {
+      "value": 4100,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Gross revenue: 4,100"
+    },
+    "vacancy": {
+      "value": 300,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Vacancy: 300"
+    },
+    "opex": {
+      "value": 1500,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Operating expenses: 1,500"
+    },
+    "appraised_value": {
+      "value": 45000,
+      "doc": "Appraisal Excerpt",
+      "page": 1,
+      "quote": "Appraised value: 45,000"
+    },
+    "total_liens": {
+      "value": 30000,
+      "doc": "LTV Calc Form",
+      "page": 1,
+      "quote": "Total liens incl. senior: 30,000"
+    },
+    "nrv": {
+      "value": 43200,
+      "doc": "LTV Calc Form",
+      "page": 1,
+      "quote": "Net realizable value (NRV): 43,200"
+    },
+    "guarantor_liquidity": {
+      "value": 18000,
+      "doc": "Guarantor Statement",
+      "page": 1,
+      "quote": "Verified liquidity: 18,000"
+    }
+  }
+}

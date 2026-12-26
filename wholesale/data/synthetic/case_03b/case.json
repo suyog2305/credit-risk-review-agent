@@ -1,0 +1,165 @@
+{
+  "case_id": "case_03b",
+  "borrower": "Maple Ridge Apartments LLC",
+  "selectors": {
+    "property_type": "multifamily",
+    "recourse": "recourse",
+    "collateral_type": "improved_property"
+  },
+  "stage": {
+    "stage": "lease_up",
+    "on_plan": true,
+    "reserve_months": 6
+  },
+  "reviewer_grade": "7-Substandard",
+  "documents": {
+    "Loan Presentation": {
+      "file": "loan_presentation.pdf",
+      "status": "provided"
+    },
+    "Promissory Note": {
+      "file": "promissory_note.pdf",
+      "status": "provided"
+    },
+    "Operating Statement (T-12)": {
+      "file": "operating_statement_t12.pdf",
+      "status": "provided"
+    },
+    "Rent Roll (summary)": {
+      "file": "rent_roll_summary.pdf",
+      "status": "provided"
+    },
+    "Appraisal Excerpt": {
+      "file": "appraisal_excerpt.pdf",
+      "status": "provided"
+    },
+    "LTV Calc Form": {
+      "file": "ltv_calc_form.pdf",
+      "status": "provided"
+    },
+    "Guarantor Statement": {
+      "file": "guarantor_statement.pdf",
+      "status": "provided"
+    },
+    "Title Summary": {
+      "file": "title_summary.pdf",
+      "status": "provided"
+    }
+  },
+  "facts": {
+    "commitment": {
+      "value": 20000,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Commitment: 20,000"
+    },
+    "outstanding": {
+      "value": 19000,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Outstanding: 19,000"
+    },
+    "bank_grade": {
+      "value": "6-Special Mention",
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Bank grade: 6-Special Mention"
+    },
+    "nonaccrual": {
+      "value": false,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Nonaccrual: No"
+    },
+    "declining_or_stale_or_elevated": {
+      "value": false,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Declining trend, stale appraisal or elevated risk: No"
+    },
+    "on_plan": {
+      "value": true,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "On plan: Yes"
+    },
+    "interest_reserve_months": {
+      "value": 6,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Interest reserve funded (months): 6"
+    },
+    "recovery_improbable": {
+      "value": false,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Recovery in full improbable: No"
+    },
+    "monthly_pi": {
+      "value": 116.6667,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Monthly principal and interest: 116.6667"
+    },
+    "term_yrs": {
+      "value": 5,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Term (years): 5"
+    },
+    "amort_yrs": {
+      "value": 30,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Amortization (years): 30"
+    },
+    "gross_revenue": {
+      "value": 2300,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Gross revenue: 2,300"
+    },
+    "vacancy": {
+      "value": 520,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Vacancy: 520"
+    },
+    "opex": {
+      "value": 800,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Operating expenses: 800"
+    },
+    "appraised_value": {
+      "value": 27000,
+      "doc": "Appraisal Excerpt",
+      "page": 1,
+      "quote": "Appraised value: 27,000"
+    },
+    "stabilized_dscr": {
+      "value": 1.25,
+      "doc": "Appraisal Excerpt",
+      "page": 1,
+      "quote": "Stabilized DSCR (pro forma): 1.25"
+    },
+    "total_liens": {
+      "value": 20000,
+      "doc": "LTV Calc Form",
+      "page": 1,
+      "quote": "Total liens incl. senior: 20,000"
+    },
+    "nrv": {
+      "value": 20500,
+      "doc": "LTV Calc Form",
+      "page": 1,
+      "quote": "Net realizable value (NRV): 20,500"
+    },
+    "guarantor_liquidity": {
+      "value": 6000,
+      "doc": "Guarantor Statement",
+      "page": 1,
+      "quote": "Verified liquidity: 6,000"
+    }
+  }
+}

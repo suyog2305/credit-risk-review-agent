@@ -1,0 +1,30 @@
+# Private notes from real work: never commit
+private-reference/
+
+# Secrets
+.env
+
+# Runtime output (reviews, checkpoints, exports)
+data/runs/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Handoff packaging
+credit-review-mvp-handoff.zip
+
+# Phase 7 harness scratch (checkpoints and per-case runs); the results table is committed
+data/eval/work/

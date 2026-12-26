@@ -1,0 +1,73 @@
+{
+  "case_id": "case_04",
+  "borrower": "Cedar Court Offices LLC",
+  "selectors": {
+    "property_type": "office",
+    "recourse": "recourse",
+    "collateral_type": "improved_property"
+  },
+  "stage": {
+    "stage": "stabilized"
+  },
+  "reviewer_grade": null,
+  "documents": {
+    "Loan Presentation": {
+      "file": "loan_presentation.pdf",
+      "status": "provided"
+    },
+    "Promissory Note": {
+      "file": "promissory_note.pdf",
+      "status": "provided"
+    },
+    "Operating Statement (T-12)": {
+      "file": null,
+      "status": "not provided"
+    },
+    "Rent Roll (summary)": {
+      "file": "rent_roll_summary.pdf",
+      "status": "provided"
+    },
+    "Appraisal Excerpt": {
+      "file": "appraisal_excerpt.pdf",
+      "status": "provided"
+    },
+    "LTV Calc Form": {
+      "file": "ltv_calc_form.pdf",
+      "status": "provided"
+    },
+    "Guarantor Statement": {
+      "file": "guarantor_statement.pdf",
+      "status": "provided"
+    },
+    "Title Summary": {
+      "file": "title_summary.pdf",
+      "status": "provided"
+    }
+  },
+  "facts": {
+    "commitment": {
+      "value": 12000,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Commitment: 12,000"
+    },
+    "bank_grade": {
+      "value": "4-Acceptable",
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Bank grade: 4-Acceptable"
+    },
+    "monthly_pi": {
+      "value": 75,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Monthly principal and interest: 75"
+    },
+    "appraised_value": {
+      "value": 16000,
+      "doc": "Appraisal Excerpt",
+      "page": 1,
+      "quote": "Appraised value: 16,000"
+    }
+  }
+}

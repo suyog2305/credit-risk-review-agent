@@ -1,0 +1,128 @@
+# Example Bank credit policy (FICTIONAL, for the CreditLens MVP only).
+# Source of truth: docs/rules-engine-spec.md. Code reads these values through
+# rules/policy.py selectors and never hard-codes them.
+# Units: $000 for amounts; ratios as decimals (1.25 = 1.25x); percentages as decimals (0.75 = 75%).
+
+version: "example-bank-v1"
+
+# 1. Grade scale. `ordinal` is used to count notches.
+grade_scale:
+  - {ordinal: 1,  grade: "1-Exceptional",            regulatory_class: Pass}
+  - {ordinal: 2,  grade: "2-Strong",                 regulatory_class: Pass}
+  - {ordinal: 3,  grade: "3S-Average/Strong",        regulatory_class: Pass}
+  - {ordinal: 4,  grade: "3-Average",                regulatory_class: Pass}
+  - {ordinal: 5,  grade: "3W-Average/Weak",          regulatory_class: Pass}
+  - {ordinal: 6,  grade: "4S-Acceptable/Strong",     regulatory_class: Pass}
+  - {ordinal: 7,  grade: "4-Acceptable",             regulatory_class: Pass}
+  - {ordinal: 8,  grade: "4W-Acceptable/Weak",       regulatory_class: Pass}
+  - {ordinal: 9,  grade: "5-Watch",                  regulatory_class: Pass}
+  - {ordinal: 10, grade: "6-Special Mention",        regulatory_class: Criticized}
+  - {ordinal: 11, grade: "7-Substandard",            regulatory_class: Classified}
+  - {ordinal: 12, grade: "8-Doubtful",               regulatory_class: Classified}
+  - {ordinal: 13, grade: "9-Loss",                   regulatory_class: Classified}
+
+# 2. Rubric parameters.
+rubric:
+  dscr_floor: 1.00                  # below = potential weakness
+  min_collateral_coverage: 1.25
+  min_guarantor_liquidity: 0.50     # verified liquidity / commitment
+  stabilized_dscr_floor: 1.00       # lease-up / construction, stabilized basis
+  reserve_months_required: 12
+  max_override_notches: 2
+  variance_flag_ratio: 0.05
+  variance_flag_pct: 0.025
+
+override_reason_codes:
+  - LEASE-UP-ON-PLAN
+  - INTEREST-RESERVE-FUNDED
+  - IO-BRIDGE
+  - IMPROVING-TREND-STABILIZED
+  - STALE-APPRAISAL
+  - CONSTRUCTION-IN-PROGRESS
+
+# 3. Property-type grid. Selectors: property_type x recourse.
+# `benchmark_only` breaches are MONITOR, not EXCEPTION.
+property_grid:
+  multifamily:
+    label: Multifamily
+    recourse:     {max_ltv: 0.80, min_dscr: 1.20}
+    non_recourse: {max_ltv: 0.65, min_dscr: 1.30}
+    max_term_yrs: 10
+    max_amort_yrs: 30
+    benchmark_only: false
+  retail_anchored:
+    label: Retail — anchored
+    recourse:     {max_ltv: 0.75, min_dscr: 1.20}
+    non_recourse: {max_ltv: 0.60, min_dscr: 1.30}
+    max_term_yrs: 10
+    max_amort_yrs: 25
+    benchmark_only: false
+  office:
+    label: Office
+    recourse:     {max_ltv: 0.75, min_dscr: 1.20}
+    non_recourse: {max_ltv: 0.60, min_dscr: 1.30}
+    max_term_yrs: 10
+    max_amort_yrs: 25
+    benchmark_only: false
+  industrial:
+    label: Industrial
+    recourse:     {max_ltv: 0.75, min_dscr: 1.20}
+    non_recourse: {max_ltv: 0.65, min_dscr: 1.30}
+    max_term_yrs: 10
+    max_amort_yrs: 30
+    benchmark_only: false
+  hotel:
+    label: Hotel
+    recourse:     {max_ltv: 0.70, min_dscr: 1.30}
+    non_recourse: {max_ltv: 0.60, min_dscr: 1.40}
+    max_term_yrs: 10
+    max_amort_yrs: 25
+    benchmark_only: false
+  special_purpose:
+    label: Special purpose
+    recourse:     {max_ltv: 0.70, min_dscr: 1.30}
+    non_recourse: {max_ltv: 0.60, min_dscr: 1.40}
+    max_term_yrs: 10
+    max_amort_yrs: 25
+    benchmark_only: true
+
+# Recourse selector rule: partial or limited guaranties select non_recourse
+# unless together they cover the full committed exposure (recorded as DECIDED_BY_RULE).
+recourse_rule:
+  partial_or_limited_selects: non_recourse
+
+# 4. Supervisory LTV by collateral type (total liens incl. senior / appraised value).
+supervisory_ltv:
+  raw_land: 0.65
+  land_development: 0.75
+  construction_commercial_multifamily: 0.80
+  improved_property: 0.85
+
+# 5. Section 5 test tolerances and post-distribution guideline.
+section5:
+  term_tolerance_yrs: 0.08          # term passes if term <= max + tolerance
+  post_distribution_dscr_min: 1.10  # non-recourse only; never an exception
+
+# 6. Reportable exceptions: the ONLY source of findings.
+# default_severity may be a single letter or a rule (EX-3 depends on grade).
+reportable_exceptions:
+  EX-1: {label: "LTV exceeds property-type maximum",                  default_severity: M}
+  EX-2: {label: "LTV exceeds supervisory limit",                       default_severity: H}
+  EX-3: {label: "DSCR below property-type minimum",                    severity_rule: "H if reviewer grade ordinal >= 6, else M"}
+  EX-4: {label: "Term exceeds maximum",                                default_severity: M}
+  EX-5: {label: "Amortization exceeds maximum",                        default_severity: M}
+  EX-6: {label: "Guaranty does not meet policy",                       default_severity: M}
+  EX-7: {label: "Statement quality below policy",                      default_severity: L}
+  EX-8: {label: "Rating process: coding conflict or exception not identified by the bank", default_severity: M}
+
+# 7. Verification tier thresholds (rules/tier.py).
+tier:
+  red:
+    min_reviewer_ordinal: 10        # Special Mention or worse
+    min_exception_count: 2
+    min_high_findings: 2
+  amber:
+    watch_grade_ordinal: 9          # 5-Watch
+    min_high_findings: 1
+    min_medium_findings: 2
+    min_exception_count: 1

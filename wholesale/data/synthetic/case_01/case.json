@@ -1,0 +1,139 @@
+{
+  "case_id": "case_01",
+  "borrower": "Lakeview Suites LLC",
+  "selectors": {
+    "property_type": "hotel",
+    "recourse": "recourse",
+    "collateral_type": "improved_property"
+  },
+  "stage": {
+    "stage": "stabilized"
+  },
+  "reviewer_grade": "4-Acceptable",
+  "documents": {
+    "Loan Presentation": {
+      "file": "loan_presentation.pdf",
+      "status": "provided"
+    },
+    "Promissory Note": {
+      "file": "promissory_note.pdf",
+      "status": "provided"
+    },
+    "Operating Statement (T-12)": {
+      "file": "operating_statement_t12.pdf",
+      "status": "provided"
+    },
+    "Rent Roll (summary)": {
+      "file": "rent_roll_summary.pdf",
+      "status": "provided"
+    },
+    "Appraisal Excerpt": {
+      "file": "appraisal_excerpt.pdf",
+      "status": "provided"
+    },
+    "LTV Calc Form": {
+      "file": "ltv_calc_form.pdf",
+      "status": "provided"
+    },
+    "Guarantor Statement": {
+      "file": "guarantor_statement.pdf",
+      "status": "provided"
+    },
+    "Title Summary": {
+      "file": "title_summary.pdf",
+      "status": "provided"
+    }
+  },
+  "facts": {
+    "commitment": {
+      "value": 18000,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Commitment: 18,000"
+    },
+    "outstanding": {
+      "value": 17400,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Outstanding: 17,400"
+    },
+    "bank_grade": {
+      "value": "4-Acceptable",
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Bank grade: 4-Acceptable"
+    },
+    "nonaccrual": {
+      "value": false,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Nonaccrual: No"
+    },
+    "declining_or_stale_or_elevated": {
+      "value": false,
+      "doc": "Loan Presentation",
+      "page": 1,
+      "quote": "Declining trend, stale appraisal or elevated risk: No"
+    },
+    "monthly_pi": {
+      "value": 154.1667,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Monthly principal and interest: 154.1667"
+    },
+    "term_yrs": {
+      "value": 10,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Term (years): 10"
+    },
+    "amort_yrs": {
+      "value": 25,
+      "doc": "Promissory Note",
+      "page": 1,
+      "quote": "Amortization (years): 25"
+    },
+    "gross_revenue": {
+      "value": 9800,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Gross revenue: 9,800"
+    },
+    "vacancy": {
+      "value": 0,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Vacancy: 0"
+    },
+    "opex": {
+      "value": 7200,
+      "doc": "Operating Statement (T-12)",
+      "page": 1,
+      "quote": "Operating expenses: 7,200"
+    },
+    "appraised_value": {
+      "value": 28000,
+      "doc": "Appraisal Excerpt",
+      "page": 1,
+      "quote": "Appraised value: 28,000"
+    },
+    "total_liens": {
+      "value": 18000,
+      "doc": "LTV Calc Form",
+      "page": 1,
+      "quote": "Total liens incl. senior: 18,000"
+    },
+    "nrv": {
+      "value": 21000,
+      "doc": "LTV Calc Form",
+      "page": 1,
+      "quote": "Net realizable value (NRV): 21,000"
+    },
+    "guarantor_liquidity": {
+      "value": 9000,
+      "doc": "Guarantor Statement",
+      "page": 1,
+      "quote": "Verified liquidity: 9,000"
+    }
+  }
+}
