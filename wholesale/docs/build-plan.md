@@ -32,4 +32,4 @@ Total focused time ≈ 12–13 hours. Interview prep is interleaved so each buil
 **Never cut:** rules engine tests, citations, human interrupt.
 
 ## Stretch (after tomorrow)
-OCR for scanned PDFs · RAG over a policy PDF with section citations · Langfuse tracing · eval harness across models · C&I module · retail mortgage/HELOC module (see `private-reference/retail-roadmap-v0.2.md` for concepts only) · QA/QC reviewer agent that re-checks a completed review against documents and logs A/B/C notes (citation / reconciliation / error).
+OCR for scanned PDFs · RAG over a policy PDF with section citations · Langfuse tracing · eval harness across models · C&I module · retail mortgage/HELOC module · QA/QC reviewer agent that re-checks a completed review against documents and logs A/B/C notes (citation / reconciliation / error).
