@@ -1,0 +1,10 @@
+# HMDA data review: checks the reported data fields against the file. Tests tagged hmda run.
+name: hmda
+version: "1"
+description: HMDA data integrity review (dummy)
+segments: [Residential Mortgage]
+catalogues: [catalogue/residential.yaml]
+sampling: sampling/recent_originations_v1.yaml
+population_scan: false
+timelines: {results_due_days: 30, cycle_due_days: 60, response_due_business_days: 10}  # PLACEHOLDER
+defect_rate: {target_net_pct: 5}                                                       # PLACEHOLDER

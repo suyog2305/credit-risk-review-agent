@@ -1,0 +1,99 @@
+exam: income_check
+gate:
+  red_flags_caught: 2
+  wrong_fails: 0
+loans:
+- loan_id: LN-000052
+  kind: red_flag
+  expected: fail
+  required_citations:
+    all_of:
+    - - application
+      - 2
+    any_of:
+    - - paystub
+      - 1
+    - - w2_2023
+      - 1
+    - - w2_2022
+      - 1
+- loan_id: LN-000077
+  kind: red_flag
+  expected: fail
+  required_citations:
+    all_of:
+    - - application
+      - 2
+    any_of:
+    - - paystub
+      - 1
+    - - w2_2023
+      - 1
+    - - w2_2022
+      - 1
+- loan_id: LN-000001
+  kind: clean
+  expected: pass
+  required_citations: null
+- loan_id: LN-000002
+  kind: clean
+  expected: pass
+  required_citations: null
+- loan_id: LN-000003
+  kind: clean
+  expected: pass
+  required_citations: null
+- loan_id: LN-000006
+  kind: clean
+  expected: pass
+  required_citations: null
+- loan_id: LN-000007
+  kind: clean
+  expected: pass
+  required_citations: null
+- loan_id: LN-000008
+  kind: clean
+  expected: pass
+  required_citations: null
+- loan_id: LN-000009
+  kind: biweekly
+  expected: pass
+  required_citations: null
+- loan_id: LN-000012
+  kind: bonus
+  expected: pass
+  required_citations: null
+later_agents:
+- loan_id: LN-000004
+  red_flag_type: Still accruing at 90+
+  status: not in scope yet
+- loan_id: LN-000017
+  red_flag_type: FICO drop not re-rated
+  status: not in scope yet
+- loan_id: LN-000022
+  red_flag_type: Draw period ended, line still open
+  status: not in scope yet
+- loan_id: LN-000061
+  red_flag_type: Missing flood cert
+  status: not in scope yet
+- loan_id: LN-000064
+  red_flag_type: Rating too good for DPD
+  status: not in scope yet
+- loan_id: LN-000068
+  red_flag_type: HELOC over limit
+  status: not in scope yet
+- loan_id: LN-000069
+  red_flag_type: Occupancy doubt
+  status: not in scope yet
+- loan_id: LN-000071
+  red_flag_type: Buyout eligibility not shown
+  status: not in scope yet
+- loan_id: LN-000108
+  red_flag_type: Missing flood cert
+  status: not in scope yet
+- loan_id: LN-000114
+  red_flag_type: Rating too good for DPD
+  status: not in scope yet
+- loan_id: LN-000117
+  red_flag_type: Loss-rated, not charged off
+  status: not in scope yet

@@ -1,0 +1,14 @@
+# Post-closing portfolio review. Pre-funding, HMDA and TRID audits are further files like this one.
+name: post_closing
+version: "1"
+description: Portfolio post-closing QC review of loans on the books
+segments: [Residential Mortgage, Home Equity, Res. Mortgage GNMA Buyout]
+catalogues: [catalogue/residential.yaml, catalogue/gnma_buyout.yaml, catalogue/home_equity.yaml]
+sampling: sampling/portfolio_v1.yaml
+population_scan: true            # tape-only rule tests also run on every loan, not just the sample
+timelines:
+  results_due_days: 30           # PLACEHOLDER: open question (QC timeline)
+  cycle_due_days: 120            # PLACEHOLDER
+  response_due_business_days: 10 # PLACEHOLDER: open question (who responds and how fast)
+defect_rate:
+  target_net_pct: 5              # PLACEHOLDER: dummy target, open question

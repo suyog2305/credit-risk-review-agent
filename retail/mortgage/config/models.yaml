@@ -1,0 +1,25 @@
+# Per-bank model routing. Agents never name a model: they name a step,
+# and this file says which model profile handles that step.
+bank: Harrow Creek Bank (fictional)
+profiles:
+  fast:                         # cheap model for reading and extraction
+    provider: anthropic
+    model: claude-haiku-5-5
+    effort: low
+    fallbacks: none
+    price_usd_per_mtok: {input: 0.10, output: 0.50}   # check current pricing before relying on it
+  strong:                       # stronger model for QC judgment calls
+    provider: anthropic
+    model: claude-opus-5-6
+    effort: medium
+    fallbacks: default          # if the model declines, the API retries on a fallback model
+    price_usd_per_mtok: {input: 4.00, output: 20.00}
+  mock:                         # free, offline stand-in used when model_mode is mock
+    provider: mock
+    model: mock-extractor-v1
+    price_usd_per_mtok: {input: 0, output: 0}
+steps:
+  extract_income: fast
+  extract_fields: fast          # QC engine: reads document fields with quotes
+  draft_memo: strong            # QC engine: memo and rating rationale from findings
+  judge_income: strong          # reserved for later judgment tests

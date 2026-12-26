@@ -1,0 +1,85 @@
+{
+  "loan_id": "LN-000058",
+  "documents": [
+    {
+      "doc_id": "application",
+      "doc_type": "application",
+      "file": "application.pdf",
+      "pages": 3
+    },
+    {
+      "doc_id": "paystub",
+      "doc_type": "paystub",
+      "file": "paystub.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "w2_2022",
+      "doc_type": "w2",
+      "file": "w2_2022.pdf",
+      "pages": 1,
+      "tax_year": 2022
+    },
+    {
+      "doc_id": "w2_2021",
+      "doc_type": "w2",
+      "file": "w2_2021.pdf",
+      "pages": 1,
+      "tax_year": 2021
+    },
+    {
+      "doc_id": "insurance_certificate",
+      "doc_type": "insurance_certificate",
+      "file": "insurance_certificate.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "pool_record",
+      "doc_type": "pool_record",
+      "file": "pool_record.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "buyout_record",
+      "doc_type": "buyout_record",
+      "file": "buyout_record.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "servicing_transfer",
+      "doc_type": "servicing_transfer",
+      "file": "servicing_transfer.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "payment_history",
+      "doc_type": "payment_history",
+      "file": "payment_history.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "loss_mitigation",
+      "doc_type": "loss_mitigation",
+      "file": "loss_mitigation.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "default_reports",
+      "doc_type": "default_reports",
+      "file": "default_reports.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "hazard_policy",
+      "doc_type": "hazard_policy",
+      "file": "hazard_policy.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "rating_rationale",
+      "doc_type": "rating_rationale",
+      "file": "rating_rationale.pdf",
+      "pages": 1
+    }
+  ]
+}

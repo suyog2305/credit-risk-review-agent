@@ -1,0 +1,13 @@
+# Fixed steps the income-check agent follows for every loan.
+test: income_supported
+required_documents:
+  application: 1
+  paystub: 1
+  w2: 2
+steps:
+  - list_documents: confirm the required documents are present; anything missing -> needs_review
+  - get_pages: read every page of the application, paystub and W-2s
+  - extract_income: model pulls stated income, pay frequency, base pay, W-2 wages, each with doc, page and exact quote
+  - guardrail: drop any value whose quote is not on the cited page
+  - rules: plain code works out supported income and pass / fail
+  - guardrail: drop the whole finding if any of its citations fails

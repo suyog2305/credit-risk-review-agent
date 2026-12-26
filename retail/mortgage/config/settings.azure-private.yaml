@@ -1,0 +1,26 @@
+# Phase 5 settings, used inside Azure Container Apps (private network). Nothing secret here:
+# the container signs in with its managed identity (AZURE_CLIENT_ID) and gets addresses
+# from environment variables set by infra/modules/apps.bicep.
+environment: azure
+bank_profile: config/models.yaml
+model_mode: mock                # switch to live once a model key is in Key Vault
+storage:
+  adapter: azure_blob
+  account_url: ${AZURE_STORAGE_ACCOUNT_URL}
+  container: gold
+secrets:
+  source: key_vault
+  key_vault_url: ${AZURE_KEY_VAULT_URL}
+audit:
+  sink: app_insights
+  path: logs/audit.jsonl        # container disk is temporary; Application Insights is the record
+tools:
+  transport: mcp_http
+  url: ${MQC_MCP_URL}
+agents:
+  income_check:
+    prompt_version: v1
+    allowed_tools: [get_loan, list_documents, get_pages, search_pages]
+    allowed_fields: [loan_id, segment, product_type, loan_purpose, occupancy, note_date]
+rules:
+  income_variance_tolerance_pct: 5

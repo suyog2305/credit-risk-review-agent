@@ -1,0 +1,139 @@
+{
+  "loan_id": "LN-000078",
+  "documents": [
+    {
+      "doc_id": "application",
+      "doc_type": "application",
+      "file": "application.pdf",
+      "pages": 3
+    },
+    {
+      "doc_id": "paystub",
+      "doc_type": "paystub",
+      "file": "paystub.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "w2_2023",
+      "doc_type": "w2",
+      "file": "w2_2023.pdf",
+      "pages": 1,
+      "tax_year": 2023
+    },
+    {
+      "doc_id": "w2_2022",
+      "doc_type": "w2",
+      "file": "w2_2022.pdf",
+      "pages": 1,
+      "tax_year": 2022
+    },
+    {
+      "doc_id": "underwriting_summary",
+      "doc_type": "underwriting_summary",
+      "file": "underwriting_summary.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "aus_findings",
+      "doc_type": "aus_findings",
+      "file": "aus_findings.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "voe",
+      "doc_type": "voe",
+      "file": "voe.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "tax_transcript",
+      "doc_type": "tax_transcript",
+      "file": "tax_transcript.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "credit_report",
+      "doc_type": "credit_report",
+      "file": "credit_report.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "appraisal",
+      "doc_type": "appraisal",
+      "file": "appraisal.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "note",
+      "doc_type": "note",
+      "file": "note.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "mortgage",
+      "doc_type": "mortgage",
+      "file": "mortgage.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "title_policy",
+      "doc_type": "title_policy",
+      "file": "title_policy.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "flood_determination",
+      "doc_type": "flood_determination",
+      "file": "flood_determination.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "hazard_policy",
+      "doc_type": "hazard_policy",
+      "file": "hazard_policy.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "le_cd",
+      "doc_type": "le_cd",
+      "file": "le_cd.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "assets",
+      "doc_type": "assets",
+      "file": "assets.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "dti_worksheet",
+      "doc_type": "dti_worksheet",
+      "file": "dti_worksheet.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "payment_history",
+      "doc_type": "payment_history",
+      "file": "payment_history.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "rating_rationale",
+      "doc_type": "rating_rationale",
+      "file": "rating_rationale.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "loss_mitigation",
+      "doc_type": "loss_mitigation",
+      "file": "loss_mitigation.pdf",
+      "pages": 1
+    },
+    {
+      "doc_id": "hmda_record",
+      "doc_type": "hmda_record",
+      "file": "hmda_record.pdf",
+      "pages": 1
+    }
+  ]
+}

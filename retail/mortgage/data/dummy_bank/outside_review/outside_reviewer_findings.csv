@@ -1,0 +1,8 @@
+loan_id,test_id,outcome,note
+LN-000064,R36,pass,Dummy outside reviewer accepted the Special Mention rating
+LN-000064,R39,pass,
+LN-000001,R29,fail,Dummy outside reviewer says the mortgagee clause is wrong
+LN-000001,R27,pass,
+LN-000068,H30,fail,
+LN-000071,G2,fail,
+LN-000006,R9,pass,

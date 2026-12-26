@@ -1,0 +1,62 @@
+# Sample selection for the post-closing portfolio review.
+# Reasons use ONLY the formats from the example sampling sheet. Thresholds marked PLACEHOLDER are open questions.
+# Template syntax: {field} fills a value; [ ... ] is dropped when any value inside is missing;
+# [A||B] uses the first alternative whose values are all present.
+version: "1"
+target_size: 40                  # PLACEHOLDER: open question (sample size and mix)
+seed: 20261130                   # fixed seed so the same tape gives the same sample
+strategy:                        # how the 40 slots are shared; swap or tune here, no code change
+  name: floor_then_risk          # first_match = reasons fill in priority order until full
+  floor_per_reason: 3            # PLACEHOLDER: loans guaranteed to every reason that has candidates
+  baseline_floor: 3              # PLACEHOLDER: random baseline loans guaranteed before risk fill
+  # Leftover slots go to the riskiest remaining loans: rules below are in priority order, and
+  # max_picks on a rule sets its ceiling (e.g. 12 for delinquency, 6 for the others).
+size_calculator:                 # statistical check shown beside the target; the target still decides
+  confidence: 0.95
+  margin: 0.10
+  expected_defect_rate: 0.10
+review_scope:
+  Residential Mortgage: Loan-level file review
+  Home Equity: Home equity lane — targeted file pull
+  Res. Mortgage GNMA Buyout: GNMA sub-segment — targeted review
+rules:                           # checked top to bottom; the first match is the loan's reason
+  - name: seriously_delinquent
+    when: [{field: dpd, op: ">=", value: 90}]
+    sort_by: dpd
+    template: "Seriously delinquent ({dpd} DPD); [FICO {fico}; ]bal ${bal_k}K"
+  - name: delinquent_30_89
+    when: [{field: dpd, op: ">=", value: 30}, {field: dpd, op: "<=", value: 89}]
+    sort_by: dpd
+    template: "Delinquent 30-89 DPD ({dpd} DPD); bal ${bal_k}K[ | util {util}%]"
+  - name: adversely_risk_rated
+    when: [{field: risk_rating_code, op: ">=", value: 3}]     # PLACEHOLDER: which grade is "RR 7+" (open question)
+    sort_by: risk_rating_code
+    template: "Adversely risk-rated (RR 7+); [FICO {fico}; ][{dpd_late} DPD; ]bal ${bal_k}K[ | util {util}%]"
+  - name: low_fico
+    when: [{field: fico, op: "<", value: 660}]                # PLACEHOLDER: FICO floor
+    sort_by: fico
+    sort_desc: false
+    template: "Low FICO ({fico})[; util {util}% | bal ${bal_k}K||; bal ${bal_k}K]"
+  - name: heloc_high_utilization
+    segments: [Home Equity]
+    when: [{field: util, op: ">=", value: 80}]                # PLACEHOLDER: utilization share
+    sort_by: util
+    template: "HELOC high utilization ({util}%)"
+  - name: higher_balance_concentration
+    when: [{field: current_upb, op: top_pct, value: 10}]      # PLACEHOLDER: top 10% of balances
+    sort_by: current_upb
+    template: "Higher-balance concentration (${bal_k} K)"
+  - name: construction_exposure
+    when: [{field: product_type, op: in, value: ["Construction - Cons", "Construction Fixed"]}]
+    sort_by: current_upb
+    template: "Construction exposure; bal ${bal_k}K"
+  - name: recent_origination
+    when: [{field: months_on_book, op: "<=", value: 12}]
+    sort_by: current_upb
+    template: "Recent origination (<=12 mo); bal ${bal_k}K"
+baseline:                        # fills the sample to the target with loans no rule picked
+  stratify_by: segment
+  template: "Baseline coverage; bal ${bal_k}K"
+replacement:                     # off until the GNMA replacement rule is decided (open question)
+  enabled: false
+  template: "Replacement for GNMA buyout {replaced_sample_id}. {new_reason}"

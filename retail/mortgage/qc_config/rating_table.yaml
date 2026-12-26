@@ -1,0 +1,14 @@
+# Suggested risk rating, worked out in plain code. Regulator scale until the bank's own scale is known.
+# Suggested rating = the worst of: the current rating, the policy floor for the loan's delinquency,
+# and the "at_least" of every rule below whose failed tests match.
+scale:
+  - {code: 1, name: Pass}
+  - {code: 2, name: Special Mention}
+  - {code: 3, name: Substandard}
+  - {code: 4, name: Doubtful}
+  - {code: 5, name: Loss}
+rules:
+  - {name: income or DTI not supported, failed_tests: [R9, R11, R20, H7], at_least: 2}
+  - {name: occupancy doubtful, failed_tests: [R25], at_least: 2}
+  - {name: buyout not eligible, failed_tests: [G2], at_least: 2}
+  - {name: past the charge-off point, failed_tests: [H29], at_least: 5}

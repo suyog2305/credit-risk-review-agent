@@ -1,0 +1,23 @@
+# Laptop settings that read the gold layer built by scripts/pipeline.py (phase 3).
+# Same as settings.local.yaml except storage.
+environment: local
+bank_profile: config/models.yaml
+model_mode: mock
+storage:
+  adapter: gold_local
+  gold_root: lake/gold
+secrets:
+  source: env
+  key_vault_url: ""
+audit:
+  sink: jsonl
+  path: logs/audit.jsonl
+tools:
+  transport: mcp_stdio
+agents:
+  income_check:
+    prompt_version: v1
+    allowed_tools: [get_loan, list_documents, get_pages, search_pages]
+    allowed_fields: [loan_id, segment, product_type, loan_purpose, occupancy, note_date]
+rules:
+  income_variance_tolerance_pct: 5

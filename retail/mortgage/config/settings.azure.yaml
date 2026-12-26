@@ -1,0 +1,25 @@
+# Azure demo settings (phase 2). The agent runs on your laptop and reads the gold
+# container in your Azure storage account, signing in with your 'az login'.
+# demo-up writes the AZURE_* values into .env.azure; nothing secret is in this file.
+environment: azure
+bank_profile: config/models.yaml
+model_mode: mock                # switch to live once a model key is in Key Vault
+storage:
+  adapter: azure_blob
+  account_url: ${AZURE_STORAGE_ACCOUNT_URL}
+  container: gold
+secrets:
+  source: key_vault             # anthropic-api-key / openai-api-key live in the vault
+  key_vault_url: ${AZURE_KEY_VAULT_URL}
+audit:
+  sink: app_insights            # local file is still written as well
+  path: logs/audit.jsonl
+tools:
+  transport: mcp_stdio
+agents:
+  income_check:
+    prompt_version: v1
+    allowed_tools: [get_loan, list_documents, get_pages, search_pages]
+    allowed_fields: [loan_id, segment, product_type, loan_purpose, occupancy, note_date]
+rules:
+  income_variance_tolerance_pct: 5

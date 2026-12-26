@@ -1,0 +1,25 @@
+# Problems planted on purpose in the dummy loan files, with the test that should catch each.
+# Dummy data only (Harrow Creek Bank (fictional)). The engine bench reads this file.
+document_plants:
+  - loan_id: LN-000069
+    doc_type: credit_report
+    field: "Other real estate owned (properties)"
+    value: "2"
+    test_id: R25
+    note: Tape says primary residence, but the credit report shows the borrower owns two other homes
+  - loan_id: LN-000031
+    doc_type: note
+    field: "Principal amount"
+    add_to_amount: 25000
+    test_id: R2
+    note: Note principal does not match the loan amount on the tape and the application
+missing_documents:
+  - loan_id: LN-000033
+    doc_type: appraisal
+    test_id: R1
+    note: Appraisal missing from the file
+reverification_plants:
+  - loan_id: LN-000059
+    kind: appraisal_field_review
+    value_change_pct: -12
+    note: Field review value about 12% below the original appraisal, beyond the 10% tolerance

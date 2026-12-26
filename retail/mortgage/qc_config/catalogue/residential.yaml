@@ -1,0 +1,687 @@
+# Residential mortgage test catalogue: R1-R41 from the test checklist draft.
+# check: a plain-code test on tape data. runner extract_and_check: the model reads the listed fields from the
+# documents with a quote each, then plain code checks the conditions. Labels are what the dummy forms print.
+# Every number a condition compares against lives in policy.yaml, never here.
+segment: Residential Mortgage
+tests:
+  - id: R1
+    question: Are all 16 standard file documents present and readable?
+    type: rule
+    severity: moderate
+    category: documentation
+    subcategory: file_completeness
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    check: required_documents_present
+    params:
+      documents: [application, underwriting_summary, aus_findings, paystub, w2, voe, credit_report, appraisal,
+                  note, mortgage, title_policy, flood_determination, hazard_policy, le_cd, assets, payment_history]
+
+  - id: R2
+    question: Do borrower name, loan amount, rate and term match across the note, the 1008 and the servicing system?
+    type: rule
+    severity: moderate
+    category: documentation
+    subcategory: data_integrity
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: note_borrower, doc_type: note, label: Borrower}
+        - {name: note_amount, doc_type: note, label: Principal amount}
+        - {name: note_rate, doc_type: note, label: Interest rate}
+        - {name: note_term, doc_type: note, label: Term (months)}
+        - {name: uw_amount, doc_type: underwriting_summary, label: Loan amount}
+        - {name: uw_term, doc_type: underwriting_summary, label: Loan term (months)}
+      require:
+        - {left: doc.note_borrower, op: "==", right: tape.borrower_name, say: borrower name on the note differs from the system}
+        - {left: doc.note_amount, op: within_abs, right: tape.original_amount, abs: 1, say: note amount differs from the system}
+        - {left: doc.uw_amount, op: within_abs, right: doc.note_amount, abs: 1, say: 1008 loan amount differs from the note}
+        - {left: doc.note_term, op: "==", right: tape.original_term_months, say: note term differs from the system}
+        - {left: doc.uw_term, op: "==", right: doc.note_term, say: 1008 term differs from the note}
+
+  - id: R3
+    question: Is the note signed by every borrower, with every rider it lists attached and signed?
+    type: judgment
+    severity: eligibility
+    category: documentation
+    subcategory: signatures
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: signature, doc_type: note, label: Borrower signature}
+        - {name: riders_signed, doc_type: note, label: Riders attached and signed}
+      require:
+        - {left: doc.signature, op: is_true, say: note not signed by every borrower}
+        - {left: doc.riders_signed, op: is_true, say: listed riders not attached and signed}
+
+  - id: R4
+    question: Is the mortgage signed, notarized and recorded, with a legal description that matches title?
+    type: judgment
+    severity: eligibility
+    category: documentation
+    subcategory: signatures
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: signed, doc_type: mortgage, label: Signed by all borrowers}
+        - {name: notarized, doc_type: mortgage, label: Notarized}
+        - {name: recorded, doc_type: mortgage, label: Recorded}
+        - {name: legal_mortgage, doc_type: mortgage, label: Legal description ID}
+        - {name: legal_title, doc_type: title_policy, label: Legal description ID}
+      require:
+        - {left: doc.signed, op: is_true, say: mortgage not signed by all borrowers}
+        - {left: doc.notarized, op: is_true, say: mortgage not notarized}
+        - {left: doc.recorded, op: is_true, say: mortgage not recorded}
+        - {left: doc.legal_mortgage, op: "==", right: doc.legal_title, say: legal description differs from title}
+
+  - id: R5
+    question: Is the final AUS result Approve/Eligible or Accept, run on the same loan amount and rate as closed?
+    type: rule
+    severity: eligibility
+    category: credit
+    subcategory: aus
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: aus_result, doc_type: aus_findings, label: AUS recommendation}
+        - {name: aus_amount, doc_type: aus_findings, label: Loan amount}
+        - {name: aus_rate, doc_type: aus_findings, label: Note rate}
+        - {name: note_amount, doc_type: note, label: Principal amount}
+        - {name: note_rate, doc_type: note, label: Interest rate}
+      require:
+        - {left: doc.aus_result, op: in, right: ["Approve/Eligible", "Accept"], say: AUS result is not an approval}
+        - {left: doc.aus_amount, op: within_abs, right: doc.note_amount, abs: 1, say: AUS run on a different loan amount}
+        - {left: doc.aus_rate, op: within_abs, right: doc.note_rate, abs: 0.001, say: AUS run on a different rate}
+
+  - id: R6
+    question: Is every AUS condition cleared with evidence in the file?
+    type: judgment
+    severity: eligibility
+    category: credit
+    subcategory: aus
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields: [{name: open_conditions, doc_type: aus_findings, label: Open conditions}]
+      require: [{left: doc.open_conditions, op: "==", right: 0, say: AUS conditions still open}]
+
+  - id: R7
+    question: Does the 1008 match the final loan terms and ratios?
+    type: rule
+    severity: informational
+    category: credit
+    subcategory: aus
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: uw_amount, doc_type: underwriting_summary, label: Loan amount}
+        - {name: uw_rate, doc_type: underwriting_summary, label: Note rate}
+        - {name: note_amount, doc_type: note, label: Principal amount}
+        - {name: note_rate, doc_type: note, label: Interest rate}
+      require:
+        - {left: doc.uw_amount, op: within_abs, right: doc.note_amount, abs: 1, say: 1008 amount differs from the note}
+        - {left: doc.uw_rate, op: within_abs, right: doc.note_rate, abs: 0.001, say: 1008 rate differs from the note}
+
+  - id: R8
+    question: Did the lender consider the eight Ability-to-Repay factors, and does a loan labelled QM meet the QM limits?
+    type: judgment
+    severity: eligibility
+    category: credit
+    subcategory: atr_qm
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: atr_factors, doc_type: underwriting_summary, label: ATR factors considered (of 8)}
+        - {name: qm, doc_type: underwriting_summary, label: Loan labelled QM}
+        - {name: points_fees, doc_type: underwriting_summary, label: Points and fees}
+      require:
+        - {left: doc.atr_factors, op: ">=", right: policy.atr_factors, say: not every ATR factor considered}
+        - {left: doc.points_fees, op: "<=", right: policy.qm_points_fees_max_pct, say: points and fees above the QM limit,
+           when: [{left: doc.qm, op: is_true}]}
+
+  - id: R9
+    question: Is the qualifying income supported by paystubs and W-2s within tolerance?
+    type: judgment
+    severity: eligibility
+    category: credit
+    subcategory: income
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: income_check
+    prompt_version: v1
+
+  - id: R10
+    question: Was employment verified verbally within 10 business days before the note date?
+    type: rule
+    severity: moderate
+    category: credit
+    subcategory: employment
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields: [{name: voe_date, doc_type: voe, label: Verification date}]
+      require:
+        - {left: doc.voe_date, op: business_days_before_at_most, right: tape.note_date, days: 10,
+           say: verbal VOE not within 10 business days before the note date}
+
+  - id: R11
+    question: Does our recalculated monthly income match the underwriter's figure within the set tolerance?
+    type: rule
+    severity: moderate
+    category: credit
+    subcategory: income
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: uw_income, doc_type: underwriting_summary, label: Qualifying monthly income}
+        - {name: base_pay, doc_type: paystub, label: Base pay (current period)}
+        - {name: frequency, doc_type: paystub, label: Pay frequency}
+      compute:
+        - {name: recalculated_income, fn: income_run_rate, args: [doc.base_pay, doc.frequency]}
+      require:
+        - {left: doc.uw_income, op: within_pct, right: doc.recalculated_income, pct: 5,
+           say: underwriter income differs from the recalculated income by more than the tolerance}
+
+  - id: R12
+    question: Do IRS tax transcripts (pulled with Form 4506-C) match the returns used?
+    type: rule
+    severity: moderate
+    category: credit
+    subcategory: income
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields: [{name: match, doc_type: tax_transcript, label: Transcripts match returns used}]
+      require: [{left: doc.match, op: is_true, say: transcripts do not match the returns used}]
+
+  - id: R13
+    question: For a self-employed borrower, is there a cash-flow analysis of the returns that supports the income used?
+    type: judgment
+    severity: moderate
+    category: credit
+    subcategory: income
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: self_employed, doc_type: tax_transcript, label: Self-employed}
+        - {name: cash_flow, doc_type: tax_transcript, label: Cash-flow analysis in file}
+      applies_when: [{left: doc.self_employed, op: is_true, say_na: borrower is not self-employed}]
+      require: [{left: doc.cash_flow, op: is_true, say: no cash-flow analysis for a self-employed borrower}]
+
+  - id: R14
+    question: Do verified assets cover cash to close plus the reserves the AUS required?
+    type: rule
+    severity: eligibility
+    category: credit
+    subcategory: assets
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: verified, doc_type: assets, label: Verified assets}
+        - {name: cash_to_close, doc_type: assets, label: Cash to close}
+        - {name: reserves, doc_type: assets, label: Reserves required}
+      compute: [{name: needed, fn: sum, args: [doc.cash_to_close, doc.reserves]}]
+      require: [{left: doc.verified, op: ">=", right: doc.needed, say: verified assets short of cash to close plus reserves}]
+
+  - id: R15
+    question: Is every large deposit sourced and explained?
+    type: judgment
+    severity: moderate
+    category: credit
+    subcategory: assets
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields: [{name: sourced, doc_type: assets, label: Large deposits sourced}]
+      require: [{left: doc.sourced, op: is_true, say: large deposits not sourced}]
+
+  - id: R16
+    question: Do the statements cover the required period and fall within the document-age limit at the note date?
+    type: rule
+    severity: moderate
+    category: credit
+    subcategory: assets
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: days_covered, doc_type: assets, label: Days covered by statements}
+        - {name: period_end, doc_type: assets, label: Statement period end}
+      require:
+        - {left: doc.days_covered, op: ">=", right: policy.statement_days_required, say: statements cover too short a period}
+        - {left: doc.period_end, op: days_before_at_most, right: tape.note_date, days: 120, say: statements too old at the note date}
+
+  - id: R17
+    question: Are gift funds backed by a signed gift letter and proof of transfer?
+    type: judgment
+    severity: moderate
+    category: credit
+    subcategory: assets
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields: [{name: gift, doc_type: assets, label: Gift funds}]
+      applies_when: [{left: doc.gift, op: "!=", right: None, say_na: no gift funds used}]
+      require: [{left: doc.gift, op: contains, right: "letter and transfer", say: gift funds without letter and transfer proof}]
+
+  - id: R18
+    question: Is the credit report within the age limit at the note date, and does the score meet the program minimum?
+    type: rule
+    severity: eligibility
+    category: credit
+    subcategory: credit_report
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: report_date, doc_type: credit_report, label: Report date}
+        - {name: score, doc_type: credit_report, label: Representative score}
+      require:
+        - {left: doc.report_date, op: days_before_at_most, right: tape.note_date, days: 120, say: credit report too old at the note date}
+        - {left: doc.score, op: ">=", right: policy.min_fico, say: representative score below the program minimum}
+
+  - id: R19
+    question: Is every debt on the credit report and 1003 counted in DTI, or its exclusion documented?
+    type: judgment
+    severity: moderate
+    category: credit
+    subcategory: dti
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields: [{name: counted, doc_type: credit_report, label: Debts counted in DTI or exclusion documented}]
+      require: [{left: doc.counted, op: is_true, say: debts left out of DTI without documentation}]
+
+  - id: R20
+    question: Is the recalculated DTI within the limit and within the AUS resubmission tolerance?
+    type: rule
+    severity: eligibility
+    category: credit
+    subcategory: dti
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: recalc_dti, doc_type: dti_worksheet, label: Recalculated DTI}
+        - {name: aus_dti, doc_type: dti_worksheet, label: AUS DTI}
+      require:
+        - {left: doc.recalc_dti, op: "<=", right: policy.max_dti_aus_pct, say: recalculated DTI above the limit}
+        - {left: doc.recalc_dti, op: within_abs, right: doc.aus_dti, abs: 3, say: recalculated DTI outside the AUS resubmission tolerance}
+
+  - id: R21
+    question: Are credit inquiries from the last 90 days explained, with any new debt counted?
+    type: judgment
+    severity: moderate
+    category: credit
+    subcategory: credit_report
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: inquiries, doc_type: credit_report, label: Inquiries last 90 days}
+        - {name: explained, doc_type: credit_report, label: Inquiries explained}
+      applies_when: [{left: doc.inquiries, op: ">", right: 0, say_na: no recent inquiries}]
+      require: [{left: doc.explained, op: is_true, say: recent inquiries not explained}]
+
+  - id: R22
+    question: Is the appraisal no more than 4 months old at the note date?
+    type: rule
+    severity: eligibility
+    category: collateral
+    subcategory: appraisal
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields: [{name: effective, doc_type: appraisal, label: Effective date}]
+      require:
+        - {left: doc.effective, op: months_before_at_most, right: tape.note_date, months: 4, say: appraisal older than 4 months at the note date}
+
+  - id: R23
+    question: Is the LTV, recalculated from the appraised value, within the program maximum?
+    type: rule
+    severity: eligibility
+    category: collateral
+    subcategory: ltv
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: value, doc_type: appraisal, label: Appraised value}
+        - {name: amount, doc_type: note, label: Principal amount}
+      compute: [{name: ltv, fn: pct_of, args: [doc.amount, doc.value]}]
+      require: [{left: doc.ltv, op: "<=", right: policy.max_ltv_pct, say: recalculated LTV above the program maximum}]
+
+  - id: R24
+    question: Does the appraisal support the value, with no unaddressed adverse conditions and repairs shown complete?
+    type: judgment
+    severity: eligibility
+    category: collateral
+    subcategory: appraisal
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: supported, doc_type: appraisal, label: Value supported by comparables}
+        - {name: adverse, doc_type: appraisal, label: Adverse conditions}
+        - {name: repairs, doc_type: appraisal, label: Subject-to repairs}
+      require:
+        - {left: doc.supported, op: is_true, say: value not supported by the comparables}
+        - {left: doc.adverse, op: "==", right: None noted, say: adverse conditions not addressed}
+        - {left: doc.repairs, op: in, right: [None, Completed], say: subject-to repairs not shown complete}
+
+  - id: R25
+    question: Do property type and occupancy on the appraisal match the application, and does the credit report support the occupancy?
+    type: rule
+    severity: eligibility
+    category: credit
+    subcategory: occupancy
+    audit_types: [post_closing, pre_funding]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: appraisal_type, doc_type: appraisal, label: Property type}
+        - {name: appraisal_occupancy, doc_type: appraisal, label: Occupancy}
+        - {name: other_homes, doc_type: credit_report, label: Other real estate owned (properties)}
+      require:
+        - {left: doc.appraisal_type, op: "==", right: tape.property_type, say: property type on the appraisal differs}
+        - {left: doc.appraisal_occupancy, op: "==", right: tape.occupancy, say: occupancy on the appraisal differs}
+        - {left: doc.other_homes, op: "<", right: 2, say: "credit report shows other homes owned, so primary residence is doubtful",
+           when: [{left: tape.occupancy, op: "==", right: Primary residence}]}
+
+  - id: R26
+    question: Does the title policy show the lender's lien in first position with only acceptable exceptions?
+    type: judgment
+    severity: eligibility
+    category: collateral
+    subcategory: title
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: position, doc_type: title_policy, label: Lien position}
+        - {name: exceptions, doc_type: title_policy, label: Unacceptable exceptions}
+      require:
+        - {left: doc.position, op: "==", right: First, say: lien not in first position}
+        - {left: doc.exceptions, op: "==", right: None, say: unacceptable title exceptions}
+
+  - id: R27
+    question: For a property in a high-risk flood zone, are a flood certificate and flood insurance on file?
+    type: rule
+    severity: eligibility
+    category: collateral
+    subcategory: flood
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    inputs: [flood_zone, flood_cert_flag, flood_insurance_flag]
+    check: flood_coverage_in_high_risk_zone
+    tape_only: true
+
+  - id: R28
+    question: If the property is in a flood zone, did the borrower get the flood hazard notice before closing?
+    type: rule
+    severity: moderate
+    category: compliance
+    subcategory: flood_notice
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields: [{name: notice_date, doc_type: flood_determination, label: Flood notice date}]
+      applies_when: [{left: tape.flood_zone, op: starts_with_any, right: [A, V], say_na: not in a high-risk flood zone}]
+      require: [{left: doc.notice_date, op: before, right: tape.note_date, say: flood notice not given before closing}]
+
+  - id: R29
+    question: Is hazard insurance in force with enough coverage, the lender in the mortgagee clause, and a deductible within limits?
+    type: rule
+    severity: eligibility
+    category: collateral
+    subcategory: insurance
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: end, doc_type: hazard_policy, label: Policy period end}
+        - {name: coverage, doc_type: hazard_policy, label: Dwelling coverage}
+        - {name: amount, doc_type: hazard_policy, label: Loan amount}
+        - {name: clause, doc_type: hazard_policy, label: Mortgagee clause}
+        - {name: deductible, doc_type: hazard_policy, label: Deductible}
+        - {name: max_deductible, doc_type: hazard_policy, label: Maximum deductible allowed}
+      require:
+        - {left: doc.end, op: on_or_after, right: tape.tape_as_of_date, say: hazard policy not in force}
+        - {left: doc.coverage, op: ">=", right: doc.amount, say: hazard coverage below the loan amount}
+        - {left: doc.clause, op: contains, right: policy.bank_name, say: lender not named in the mortgagee clause}
+        - {left: doc.deductible, op: "<=", right: doc.max_deductible, say: deductible above the limit}
+
+  - id: R30
+    question: Was the LE delivered within 3 business days of application and at least 7 business days before closing?
+    type: rule
+    severity: eligibility
+    category: compliance
+    subcategory: trid
+    audit_types: [post_closing, trid]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: app_date, doc_type: le_cd, label: Application date}
+        - {name: le_date, doc_type: le_cd, label: LE issue date}
+        - {name: closing, doc_type: le_cd, label: Closing date}
+      require:
+        - {left: doc.app_date, op: business_days_before_at_most, right: doc.le_date, days: 3, say: LE not issued within 3 business days of application}
+        - {left: doc.le_date, op: business_days_before_at_least, right: doc.closing, days: 7, say: LE less than 7 business days before closing}
+
+  - id: R31
+    question: Did the borrower receive the CD at least 3 business days before closing, with no corrected CD outstanding?
+    type: rule
+    severity: eligibility
+    category: compliance
+    subcategory: trid
+    audit_types: [post_closing, trid]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: cd_received, doc_type: le_cd, label: CD received date}
+        - {name: closing, doc_type: le_cd, label: Closing date}
+        - {name: corrected, doc_type: le_cd, label: Corrected CD needed}
+      require:
+        - {left: doc.cd_received, op: business_days_before_at_least, right: doc.closing, days: 3, say: CD received less than 3 business days before closing}
+        - {left: doc.corrected, op: is_false, say: a corrected CD and new waiting period were needed}
+
+  - id: R32
+    question: Are fee increases from LE to CD within tolerance, or backed by a valid changed circumstance?
+    type: judgment
+    severity: eligibility
+    category: compliance
+    subcategory: trid
+    audit_types: [post_closing, trid]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: tolerance, doc_type: le_cd, label: Fee tolerance result}
+        - {name: changed, doc_type: le_cd, label: Changed circumstance}
+      require:
+        - {left: doc.tolerance, op: "==", right: Within tolerance, say: fees over tolerance without a valid changed circumstance,
+           when: [{left: doc.changed, op: "==", right: None}]}
+
+  - id: R33
+    question: If a tolerance was exceeded, was the excess refunded with a corrected CD within 60 days of closing?
+    type: rule
+    severity: moderate
+    category: compliance
+    subcategory: trid
+    audit_types: [post_closing, trid]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: tolerance, doc_type: le_cd, label: Fee tolerance result}
+        - {name: cure, doc_type: le_cd, label: Tolerance cure amount}
+      applies_when: [{left: doc.tolerance, op: "!=", right: Within tolerance, say_na: fees within tolerance}]
+      require: [{left: doc.cure, op: ">", right: 0, say: tolerance exceeded and not refunded}]
+
+  - id: R34
+    question: Do the HMDA data fields match the file?
+    type: rule
+    severity: informational
+    category: compliance
+    subcategory: hmda
+    audit_types: [post_closing, hmda]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: amount, doc_type: hmda_record, label: Loan amount}
+        - {name: state, doc_type: hmda_record, label: Property state}
+        - {name: occupancy, doc_type: hmda_record, label: Occupancy}
+      require:
+        - {left: doc.amount, op: within_abs, right: tape.original_amount, abs: 1, say: HMDA loan amount differs}
+        - {left: doc.state, op: "==", right: tape.property_state, say: HMDA property state differs}
+        - {left: doc.occupancy, op: "==", right: tape.occupancy, say: HMDA occupancy differs}
+
+  - id: R35
+    question: Does the payment history give the same days-past-due status as the servicing system?
+    type: rule
+    severity: moderate
+    category: servicing
+    subcategory: payment_history
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    check: history_matches_dpd
+    tape_only: true
+
+  - id: R36
+    question: Is the risk rating no better than the policy floor for the loan's delinquency?
+    type: rule
+    severity: eligibility
+    category: credit
+    subcategory: risk_rating
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    inputs: [risk_rating_code, dpd]
+    check: rating_floor_by_dpd
+    tape_only: true
+
+  - id: R37
+    question: Does the written rating rationale use current facts that support the rating?
+    type: judgment
+    severity: moderate
+    category: credit
+    subcategory: risk_rating
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: current, doc_type: rating_rationale, label: Uses current facts}
+        - {name: fico, doc_type: rating_rationale, label: Refreshed FICO cited}
+      require:
+        - {left: doc.current, op: is_true, say: rationale does not use current facts}
+        - {left: doc.fico, op: "==", right: tape.fico_refresh, say: rationale cites a FICO that is not the refreshed one}
+
+  - id: R38
+    question: After a large drop in refreshed FICO, was the loan re-rated or escalated?
+    type: rule
+    severity: moderate
+    category: credit
+    subcategory: risk_rating
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    inputs: [fico_original, fico_refresh, fico_refresh_date, risk_rating_code, risk_rating_date]
+    check: rerated_after_fico_drop
+    tape_only: true
+
+  - id: R39
+    question: Is a loan at or past the nonaccrual threshold on nonaccrual?
+    type: rule
+    severity: eligibility
+    category: compliance
+    subcategory: accrual
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    inputs: [dpd, accrual_status]
+    check: nonaccrual_at_dpd
+    tape_only: true
+
+  - id: R40
+    version: 1
+    question: For a delinquent loan, was live contact attempted by day 36 and the written notice sent by day 45?
+    type: rule
+    severity: eligibility
+    category: compliance
+    subcategory: loss_mitigation
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    effective_to: 2027-02-28
+    runner: extract_and_check
+    params: &r40
+      fields:
+        - {name: contact_day, doc_type: loss_mitigation, label: Live contact day}
+        - {name: notice_day, doc_type: loss_mitigation, label: Early intervention notice day}
+      applies_when: [{left: tape.dpd, op: ">=", right: 30, say_na: not delinquent}]
+      require:
+        - {left: doc.contact_day, op: "<=", right: policy.live_contact_day, say: live contact not attempted by day 36}
+        - {left: doc.notice_day, op: "<=", right: policy.written_notice_day, say: written notice not sent by day 45}
+
+  - id: R40
+    version: 2      # PLACEHOLDER: same conditions until the 2026 servicing rule (from Mar 1, 2027) is mapped
+    question: For a delinquent loan, were the early-intervention steps met under the servicing rule in force from March 1, 2027?
+    type: rule
+    severity: eligibility
+    category: compliance
+    subcategory: loss_mitigation
+    audit_types: [post_closing]
+    effective_from: 2027-03-01
+    runner: extract_and_check
+    params: *r40
+
+  - id: R41
+    question: Were loss mitigation applications handled on time, with no foreclosure step while a complete application was pending?
+    type: judgment
+    severity: eligibility
+    category: compliance
+    subcategory: loss_mitigation
+    audit_types: [post_closing]
+    effective_from: 2020-01-01
+    runner: extract_and_check
+    params:
+      fields:
+        - {name: application, doc_type: loss_mitigation, label: Loss mitigation application received}
+        - {name: dual_tracking, doc_type: loss_mitigation, label: Foreclosure referral while application pending}
+      applies_when: [{left: doc.application, op: is_true, say_na: no loss mitigation application}]
+      require: [{left: doc.dual_tracking, op: is_false, say: foreclosure step taken while an application was pending}]

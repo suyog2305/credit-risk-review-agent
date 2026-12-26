@@ -1,0 +1,9 @@
+.env
+.env.*
+lake/
+logs/
+data/
+tests/unit/
+**/__pycache__
+.pytest_cache
+*.zip

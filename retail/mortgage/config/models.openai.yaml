@@ -1,0 +1,20 @@
+# Same routing idea as models.yaml, pointed at OpenAI. Claude stays the default in models.yaml.
+bank: Harrow Creek Bank (fictional)
+profiles:
+  openai_fast:
+    provider: openai
+    model: ${OPENAI_MODEL}      # set in your .env, e.g. the OpenAI model your account offers
+    price_usd_per_mtok: {input: 0, output: 0}   # fill in from OpenAI's pricing page to see cost per loan
+  openai_strong:
+    provider: openai
+    model: ${OPENAI_MODEL}
+    price_usd_per_mtok: {input: 0, output: 0}
+  mock:
+    provider: mock
+    model: mock-extractor-v1
+    price_usd_per_mtok: {input: 0, output: 0}
+steps:
+  extract_income: openai_fast
+  extract_fields: openai_fast
+  draft_memo: openai_strong
+  judge_income: openai_strong

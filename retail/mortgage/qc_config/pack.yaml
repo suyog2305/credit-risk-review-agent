@@ -1,0 +1,14 @@
+# QC pack: everything the engine needs to know about one bank's QC programme.
+# The engine core never changes when the SOP changes; these files do.
+# Every file here is validated when it loads, and every run records the pack fingerprint.
+name: harrow-creek-qc            # Harrow Creek Bank (fictional), dummy policy only
+version: "0.1.0"
+taxonomy: taxonomy.yaml
+policy: policy.yaml
+audit_types:
+  - audit_types/post_closing.yaml
+  - audit_types/pre_funding.yaml
+  - audit_types/hmda.yaml
+  - audit_types/trid.yaml
+rating_table: rating_table.yaml
+memo_template: memo_template.yaml

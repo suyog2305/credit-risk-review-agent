@@ -1,0 +1,21 @@
+# Defect taxonomy: severities and categories every catalogue entry must use.
+severities:
+  eligibility:      # the most serious kind: the loan may not meet the bank's or investor's rules
+    rank: 1
+    counts_toward_defect_rate: true
+    sends_to_human: true
+  moderate:
+    rank: 2
+    counts_toward_defect_rate: true
+    sends_to_human: false
+  informational:
+    rank: 3
+    counts_toward_defect_rate: false
+    sends_to_human: false
+categories:
+  credit: [income, employment, assets, credit_report, occupancy, dti, aus, atr_qm, risk_rating, delinquency]
+  compliance: [disclosures, trid, hmda, accrual, flood_notice, rescission, heloc_disclosures, loss_mitigation]
+  collateral: [appraisal, valuation, title, insurance, flood, ltv]
+  documentation: [file_completeness, data_integrity, signatures]
+  servicing: [payment_history, line_management, charge_off]
+  government: [eligibility, buyout, pool_reporting, accounting, insurance_claims, repooling]

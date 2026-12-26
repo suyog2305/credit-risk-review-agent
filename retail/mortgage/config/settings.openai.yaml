@@ -1,0 +1,24 @@
+# Laptop settings for a live run on OpenAI. Same as settings.local.yaml except the two lines marked.
+environment: local              # local | azure
+bank_profile: config/models.openai.yaml   # changed: OpenAI routing
+model_mode: live                # changed: real model calls (costs money)
+storage:
+  adapter: local_folder         # local_folder | azure_blob (phase 2) | sharepoint (phase 5)
+  loan_tape: data/dummy_bank/loan_tape/dummy_loan_tape_v1.xlsx
+  documents_root: data/dummy_bank/documents
+  sample_file: data/dummy_bank/sample.yaml
+secrets:
+  source: env                   # env | key_vault (phase 2)
+  key_vault_url: ""
+audit:
+  sink: jsonl                   # jsonl | app_insights (phase 2)
+  path: logs/audit.jsonl
+tools:
+  transport: mcp_stdio          # mcp_stdio: real MCP server process | in_process: same code, no protocol (tests)
+agents:
+  income_check:
+    prompt_version: v1
+    allowed_tools: [get_loan, list_documents, get_pages, search_pages]
+    allowed_fields: [loan_id, segment, product_type, loan_purpose, occupancy, note_date]
+rules:
+  income_variance_tolerance_pct: 5   # dummy bank policy (open question in the plan)

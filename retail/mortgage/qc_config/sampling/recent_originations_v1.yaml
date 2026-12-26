@@ -1,0 +1,17 @@
+# Sample for audits of new loans (pre-funding, HMDA, TRID): recent originations first, then baseline.
+# Reasons use only the formats from the example sampling sheet.
+version: "1"
+target_size: 10                  # PLACEHOLDER: open question
+seed: 20261130
+strategy: {name: first_match}
+review_scope:
+  Residential Mortgage: Loan-level file review
+  Home Equity: Home equity lane — targeted file pull
+rules:
+  - name: recent_origination
+    when: [{field: months_on_book, op: "<=", value: 12}]
+    sort_by: current_upb
+    template: "Recent origination (<=12 mo); bal ${bal_k}K"
+baseline:
+  stratify_by: segment
+  template: "Baseline coverage; bal ${bal_k}K"

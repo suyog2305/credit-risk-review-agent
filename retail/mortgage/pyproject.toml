@@ -1,0 +1,22 @@
+[project]
+name = "mortgage-qc-agents"
+version = "0.1.0"
+description = "Personal learning prototype: agentic mortgage QC on a fictional bank's dummy data"
+requires-python = ">=3.11"
+dependencies = [
+  "pyyaml>=6",
+  "pydantic>=2",
+  "openpyxl>=3.1",
+  "pypdf>=4",
+  "mcp>=2",
+]
+
+[project.optional-dependencies]
+live = ["anthropic>=2"]          # Claude, when model_mode is live
+openai = ["openai>=1"]           # OpenAI, used by config/settings.openai.yaml
+azure = ["azure-identity>=1.15", "azure-storage-blob>=12.19", "azure-keyvault-secrets>=4.7", "azure-monitor-opentelemetry>=1.6"]
+dev = ["pytest>=8", "reportlab>=4", "uvicorn>=0.30", "starlette>=0.37", "httpx", "python-multipart"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests/unit"]

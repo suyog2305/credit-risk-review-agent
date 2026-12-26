@@ -1,0 +1,11 @@
+# Pre-funding review: the same engine and tests, run on new loans before money goes out.
+# Only tests tagged pre_funding in the catalogue run. Dummy timelines.
+name: pre_funding
+version: "1"
+description: Pre-funding review of new residential loans (dummy)
+segments: [Residential Mortgage]
+catalogues: [catalogue/residential.yaml]
+sampling: sampling/recent_originations_v1.yaml
+population_scan: false
+timelines: {results_due_days: 2, cycle_due_days: 5, response_due_business_days: 1}   # PLACEHOLDER: 24-48 hour turnaround
+defect_rate: {target_net_pct: 5}                                                      # PLACEHOLDER

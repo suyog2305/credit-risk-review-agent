@@ -1,0 +1,16 @@
+# Memo layout and the collateral questionnaire. The drafter writes from the findings store only.
+prompt_version: draft_memo_v1
+sections:
+  - {key: loan_summary, title: Loan summary}
+  - {key: why_sampled, title: Why it was sampled}
+  - {key: findings, title: Findings by severity}
+  - {key: rating, title: Rating and rationale}
+  - {key: collateral, title: Collateral risk questionnaire}
+  - {key: open_items, title: Open items for L1}
+collateral_questionnaire:
+  - {question: "Is the property in a high-risk flood zone with coverage on file?", tests: [R27, H11]}
+  - {question: "Is the valuation recent enough at the note date?", tests: [R22, H10]}
+  - {question: "Does the valuation support the value?", tests: [R24]}
+  - {question: "Is the loan-to-value within the program maximum?", tests: [R23, H9]}
+  - {question: "Is the lien position confirmed?", tests: [R26, H3]}
+  - {question: "Is hazard insurance in force with the lender named?", tests: [R29, H12, G22]}

@@ -1,0 +1,45 @@
+# Dummy bank policy numbers (Harrow Creek Bank (fictional)). Not real policy.
+# A change is a new version with an effective date; old versions stay for re-runs.
+name: dummy_credit_policy
+versions:
+  - version: "2020.1"
+    effective_from: 2020-01-01      # dummy policy start date
+    effective_to: null
+    values:
+      delinquency_buckets:          # best rating a loan may carry in each bucket (dummy floors)
+        - {bucket: "Current", dpd_from: 0,  dpd_to: 29,   rating_floor_code: 1}
+        - {bucket: "30-59",   dpd_from: 30, dpd_to: 59,   rating_floor_code: 1}
+        - {bucket: "60-89",   dpd_from: 60, dpd_to: 89,   rating_floor_code: 2}
+        - {bucket: "90+ DPD", dpd_from: 90, dpd_to: null, rating_floor_code: 3}
+      fico_drop_trigger_points: 100   # refreshed FICO this far below origination needs a re-rating
+      nonaccrual_dpd: 90              # loans this far past due go on nonaccrual
+      high_risk_flood_zone_prefixes: ["A", "V"]
+      income_variance_tolerance_pct: 5
+      # residential (dummy values standing in for the bank's policy and agency guides)
+      min_fico: 620
+      max_dti_aus_pct: 50
+      aus_dti_tolerance_points: 3
+      max_ltv_pct: 97
+      qm_points_fees_max_pct: 3
+      document_age_days: 120
+      appraisal_max_months: 4
+      voe_business_days: 10
+      le_business_days: 3
+      le_before_closing_business_days: 7
+      cd_before_closing_business_days: 3
+      statement_days_required: 60
+      live_contact_day: 36
+      written_notice_day: 45
+      atr_factors: 8
+      bank_name: Harrow Creek Bank
+      # home equity
+      he_min_fico: 660
+      he_max_cltv_pct: 90
+      rescission_business_days: 3
+      line_notice_business_days: 3
+      draw_end_warning_days: 180
+      high_utilization_pct: 80
+      charge_off_dpd: 180
+      max_utilization_pct: 100
+      # reverification
+      field_review_value_tolerance_pct: 10

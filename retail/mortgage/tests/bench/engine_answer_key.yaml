@@ -1,0 +1,25 @@
+# What the QC engine must catch on the dummy data (tape v1 plus data/dummy_bank/plants.yaml).
+# A fail of a counted severity on a loan with no plant at all is a wrong fail.
+expected_fails:
+  # 13 red flags planted on the tape
+  - {test_id: R39, loan_id: LN-000004, note: still accruing at 90+}
+  - {test_id: R38, loan_id: LN-000017, note: FICO drop not re-rated}
+  - {test_id: H26, loan_id: LN-000022, note: draw period ended, line still open}
+  - {test_id: R9,  loan_id: LN-000052, note: income mismatch (documents)}
+  - {test_id: R27, loan_id: LN-000061, note: missing flood cert}
+  - {test_id: R36, loan_id: LN-000064, note: rating too good for DPD}
+  - {test_id: H30, loan_id: LN-000068, note: HELOC over limit}
+  - {test_id: R25, loan_id: LN-000069, note: occupancy doubt (documents)}
+  - {test_id: G2,  loan_id: LN-000071, note: buyout eligibility not shown}
+  - {test_id: R9,  loan_id: LN-000077, note: income mismatch (documents)}
+  - {test_id: H11, loan_id: LN-000108, note: missing flood cert}
+  - {test_id: H20, loan_id: LN-000114, note: rating too good for DPD}
+  - {test_id: H29, loan_id: LN-000117, note: loss-rated, not charged off}
+  # 2 problems planted in the loan files for the file check and data validation
+  - {test_id: R1,  loan_id: LN-000033, note: appraisal missing}
+  - {test_id: R2,  loan_id: LN-000031, note: note amount differs from the system}
+document_loans: [LN-000052, LN-000077, LN-000069]
+expected_outside_differences:
+  - {loan_id: LN-000001, test_id: R29}
+  - {loan_id: LN-000064, test_id: R36}
+expected_reverification_discrepancy: {loan_id: LN-000059, kind: appraisal_field_review}
